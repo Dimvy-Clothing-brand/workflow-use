@@ -1,118 +1,59 @@
-<picture>
-  <img alt="Workflow Use logo - a product by Browser Use." src="./static/workflow-use.png"  width="full">
-</picture>
+# workflow-use
 
-<br />
+Welcome to the **workflow-use** repository for Dimvy Clothing Brand! This project serves as a collection of workflows, automations, and scripts designed to streamline operations and improve efficiency for the Dimvy Clothing Brand’s software processes.
 
-<h1 align="center">Deterministic, Self Healing Workflows (RPA 2.0)</h1>
+## Table of Contents
 
-[![GitHub stars](https://img.shields.io/github/stars/browser-use/workflow-use?style=social)](https://github.com/browser-use/workflow-use/stargazers)
-[![Discord](https://img.shields.io/discord/1303749220842340412?color=7289DA&label=Discord&logo=discord&logoColor=white)](https://link.browser-use.com/discord)
-[![Cloud](https://img.shields.io/badge/Cloud-☁️-blue)](https://cloud.browser-use.com)
-[![Twitter Follow](https://img.shields.io/twitter/follow/Gregor?style=social)](https://x.com/gregpr07)
-[![Twitter Follow](https://img.shields.io/twitter/follow/Magnus?style=social)](https://x.com/mamagnus00)
+- [Overview](#overview)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Contributing](#contributing)
+- [License](#license)
+- [Contact](#contact)
 
-⚙️ **Workflow Use** is the easiest way to create and execute deterministic workflows with variables which fallback to [Browser Use](https://github.com/browser-use/browser-use) if a step fails. You just _show_ the recorder the workflow, we automatically generate the workflow.
+## Overview
 
-❗ This project is in very early development so we don't recommend using this in production. Lots of things will change and we don't have a release schedule yet. Originally, the project was born out of customer demand to make Browser Use more reliable and deterministic.
+This repository contains:
+- GitHub Actions workflows for CI/CD
+- Automation scripts
+- Configuration files for project management and deployment
 
-# Quick start
+## Getting Started
 
-```bash
-git clone https://github.com/browser-use/workflow-use
-```
+1. **Clone the Repository**
+   ```bash
+   git clone https://github.com/Dimvy-Clothing-brand/workflow-use.git
+   ```
+2. **Navigate to the Project Directory**
+   ```bash
+   cd workflow-use
+   ```
+3. **Review Available Workflows**
+   - Check the `.github/workflows/` directory for existing workflow files.
 
-## Build the extension
+## Usage
 
-```bash
-cd extension && npm install && npm run build
-```
+- To use or customize a workflow, copy or modify files under `.github/workflows/`.
+- For scripts, check the `scripts/` directory (if available).
+- Ensure you have the necessary permissions and tokens for any deployment or publishing actions.
 
-## Setup workflow environment
+## Contributing
 
-```bash
-cd .. && cd workflows
-uv sync
-source .venv/bin/activate # for mac / linux
-playwright install chromium
-cp .env.example .env # add your OPENAI_API_KEY to the .env file
-```
+Contributions are welcome! Please:
+- Fork the repository
+- Create a new branch for your feature or fix
+- Submit a pull request with a clear description
 
+For detailed guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md) if available.
 
-## Run workflow as tool
+## License
 
-```bash
-python cli.py run-as-tool examples/example.workflow.json --prompt "fill the form with example data"
-```
+This project is licensed under the [MIT License](LICENSE).
 
-## Run workflow with predefined variables
+## Contact
 
-```bash
-python cli.py run-workflow examples/example.workflow.json 
-```
+For questions or project requests, please contact the repository owner via [GitHub Issues](https://github.com/Dimvy-Clothing-brand/workflow-use/issues).
 
-## Record your own workflow
+---
 
-```bash
-python cli.py create-workflow
-```
-
-## See all commands
-
-```bash
-python cli.py --help
-```
-
-# Usage from python
-
-Running the workflow files is as simple as:
-
-```python
-from workflow_use import Workflow
-
-workflow = Workflow.load_from_file("example.workflow.json")
-result = asyncio.run(workflow.run_as_tool("I want to search for 'workflow use'"))
-```
-
-# Demos
-
-## Workflow Use filling out form instantly
-
-https://github.com/user-attachments/assets/cf284e08-8c8c-484a-820a-02c507de11d4
-
-## Gregor's explanation
-
-https://github.com/user-attachments/assets/379e57c7-f03e-4eb9-8184-521377d5c0f9
-
-# Features
-
-- 🔁 **Record Once, Reuse Forever**: Record browser interactions once and replay them indefinitely.
-- ⏳ **Show, don't prompt**: No need to spend hours prompting Browser Use to do the same thing over and over again.
-- ⚙️ **Structured & Executable Workflows**: Converts recordings into deterministic, fast, and reliable workflows which automatically extract variables from forms.
-- 🪄 **Human-like Interaction Understanding**: Intelligently filters noise from recordings to create meaningful workflows.
-- 🔒 **Enterprise-Ready Foundation**: Built for future scalability with features like self-healing and workflow diffs.
-
-# Vision and roadmap
-
-Show computer what it needs to do once, and it will do it over and over again without any human intervention.
-
-## Workflows
-
-- [ ] Nice way to use the `.json` files inside python code
-- [ ] Improve LLM fallback when step fails (currently really bad)
-- [ ] Self healing, if it fails automatically agent kicks in and updates the workflow file
-- [ ] Better support for LLM steps
-- [ ] Take output from previous steps and use it as input for next steps
-- [ ] Expose workflows as MCP tools
-- [ ] Use Browser Use to automatically create workflows from websites
-
-## Developer experience
-
-- [ ] Improve CLI
-- [ ] Improve extension
-- [ ] Step editor
-
-## Agent
-
-- [ ] Allow Browser Use to use the workflows as MCP tools
-- [ ] Use workflows as website caching layer
+*Dimvy Clothing Brand © 2025*
